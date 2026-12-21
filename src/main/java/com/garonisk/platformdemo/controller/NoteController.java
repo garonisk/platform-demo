@@ -4,21 +4,19 @@ import com.garonisk.platformdemo.model.Note;
 import com.garonisk.platformdemo.model.NoteRequest;
 import com.garonisk.platformdemo.repository.NoteRepository;
 import jakarta.validation.Valid;
+import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
+@AllArgsConstructor
 @RestController
 @RequestMapping("/api/notes")
 public class NoteController {
 
     private final NoteRepository repository;
-
-    public NoteController(NoteRepository repository) {
-        this.repository = repository;
-    }
 
     @GetMapping
     public List<Note> list() {
